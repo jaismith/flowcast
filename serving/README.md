@@ -14,6 +14,15 @@ Design: the project's `production-architecture.md`; data contract: [`schema/`](s
 | `flowcast-control` (DynamoDB) | Per-site state and per-run locks (`control.py`) |
 | Lake `models/` | Model registry: `production.json` points at flow / temp / snow versions |
 
+## Viewer TLS
+
+CloudFront [enables hybrid key exchange on all viewer policies](https://aws.amazon.com/about-aws/whats-new/2025/09/amazon-cloudfront-TLS-policy-post-quantum-support/).
+Both the site's `TLSv1.2_2021` policy and the skill page's CloudFront default allow
+[TLS 1.3 with `X25519MLKEM768`](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/secure-connections-supported-viewer-protocols-ciphers.html)
+when the viewer offers it. A TLS 1.3-only minimum would remove TLS 1.2 fallback without requiring hybrid exchange.
+The CDK tests check HTTPS redirects and viewer policy, not the negotiated group. Confirming that group requires
+handshake evidence or CloudFront TLS insights; neither the TLS version nor the cipher suite proves it.
+
 ## Deploy
 
 ```bash
