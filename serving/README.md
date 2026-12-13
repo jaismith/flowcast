@@ -23,6 +23,20 @@ serving/deploy.sh            # cdk deploy flowcast-serve; prints the site bucket
 The page is deployed by the web app's own script (PR #65) into the site bucket; previews go under
 `/preview/<name>/` and are routed by the same CloudFront Function.
 
+## Viewer certificate
+
+Deploy `flowcast-serve` in US East (N. Virginia), the region CloudFront requires for viewer certificates.
+The stack requests a DNS-validated ECDSA P-384 certificate for `flowcast.jaismith.dev`.
+[ACM issues it directly](https://docs.aws.amazon.com/acm/latest/APIReference/API_RequestCertificate.html) and
+[CloudFront accepts it for viewers](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cnames-and-https-requirements.html).
+Neither supports ML-DSA for this path. P-384 is classical authentication, independent of key exchange.
+The stack sets only the leaf key; AWS manages the issuing chain and renewal. RSA-only viewers cannot connect.
+
+Changing `KeyAlgorithm` [replaces the certificate](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-certificatemanager-certificate.html).
+Keep the DNS validation CNAME in place. Check that ACM issues the new `CertificateArn` and CloudFront reaches
+`Deployed` with that ARN. To roll back after cutover, revert the key algorithm change and redeploy `flowcast-serve`;
+allow for fresh issuance and propagation. Don't assume the previous ARN survives or change the apex aliases.
+
 ## Operate
 
 ```bash
