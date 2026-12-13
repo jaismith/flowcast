@@ -7,6 +7,7 @@
 !evaluation/
 !serving/src/
 !serving/Dockerfile
+!serving/check_tls.py
 **/__pycache__
 **/.venv
 **/tests

@@ -14,6 +14,19 @@ Design: the project's `production-architecture.md`; data contract: [`schema/`](s
 | `flowcast-control` (DynamoDB) | Per-site state and per-run locks (`control.py`) |
 | Lake `models/` | Model registry: `production.json` points at flow / temp / snow versions |
 
+## Forecast outbound TLS
+
+The arm64 image uses [Amazon Linux 2023.12+ `DEFAULT:PQ`](https://docs.aws.amazon.com/sdkref/latest/guide/pqtls-details.html)
+with Python linked to OpenSSL 3.5+. This offers X25519MLKEM768 first for TLS 1.3 and keeps classical fallback.
+From the repo root, `docker build --pull --platform linux/arm64 -f serving/Dockerfile .` uses BuildKit to check
+Requests and unsigned boto3 S3 against certificate-verified, loopback-only TLS 1.3 servers restricted to
+X25519MLKEM768 and X25519 separately. The test tools and temporary key are not shipped.
+
+This does not verify live peers, Icechunk's native S3 client, or the separate zip Lambdas. After rollout,
+check `tlsDetails.keyExchange` on direct forecast calls in CloudTrail where recorded (S3 data events must
+be enabled); a missing field is inconclusive. SSM calls KMS on the function's behalf, so that KMS event
+does not establish the function's TLS group. Roll back by restoring the previous forecast image digest.
+
 ## Deploy
 
 ```bash
