@@ -196,7 +196,11 @@ export class FlowcastServeStack extends cdk.Stack {
 
     // ------------------------------------------------------------------ CloudFront
     const zone = route53.HostedZone.fromHostedZoneAttributes(this, "Zone", { hostedZoneId: props.hostedZoneId, zoneName: DOMAIN });
-    const certificate = new acm.Certificate(this, "Certificate", { domainName: DOMAIN, validation: acm.CertificateValidation.fromDns(zone) });
+    const certificate = new acm.Certificate(this, "Certificate", {
+      domainName: DOMAIN,
+      keyAlgorithm: acm.KeyAlgorithm.EC_SECP384R1,
+      validation: acm.CertificateValidation.fromDns(zone),
+    });
     const rewrite = new cloudfront.Function(this, "SpaRewrite", {
       functionName: "flowcast-spa-rewrite",
       comment: "Page routes (no file extension) -> index.html; /preview/<name>/... -> that preview's index.html",
