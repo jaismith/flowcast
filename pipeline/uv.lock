@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.11"
 resolution-markers = [
     "python_full_version >= '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32'",
@@ -1081,6 +1081,7 @@ snow = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "flowcast-pipeline", extra = ["dataset"], marker = "sys_platform != 'win32'" },
     { name = "flowcast-pipeline", extra = ["snow"] },
     { name = "pytest" },
     { name = "responses" },
@@ -1131,6 +1132,7 @@ provides-extras = ["snow", "dataset"]
 
 [package.metadata.requires-dev]
 dev = [
+    { name = "flowcast-pipeline", extras = ["dataset"], marker = "sys_platform != 'win32'" },
     { name = "flowcast-pipeline", extras = ["snow"] },
     { name = "pytest", specifier = ">=8" },
     { name = "responses", specifier = ">=0.25" },

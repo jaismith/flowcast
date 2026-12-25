@@ -51,7 +51,7 @@ flowcast-snow = "flowcast_pipeline.snow.cli:main"
 flowcast-snow-validate = "flowcast_pipeline.snow.validation:main"
 
 [dependency-groups]
-dev = ["pytest>=8", "responses>=0.25", "flowcast-pipeline[snow]"]
+dev = ["pytest>=8", "responses>=0.25", "flowcast-pipeline[snow]", "flowcast-pipeline[dataset]; sys_platform != 'win32'"]
 snow-validation = ["s3fs>=2024.6", "zarr>=3", "matplotlib>=3.8", "scipy>=1.13", "tabulate>=0.9"]
 
 [build-system]
