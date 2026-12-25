@@ -283,7 +283,7 @@ provides-extras = ["snow", "dataset"]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "flowcast-pipeline", extras = ["snow"] },
+    { name = "flowcast-pipeline", extras = ["snow", "dataset"] },
     { name = "pytest", specifier = ">=8" },
     { name = "responses", specifier = ">=0.25" },
 ]
