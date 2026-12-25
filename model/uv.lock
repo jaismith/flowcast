@@ -708,7 +708,8 @@ provides-extras = ["snow", "dataset"]
 
 [package.metadata.requires-dev]
 dev = [
-    { name = "flowcast-pipeline", extras = ["snow", "dataset"] },
+    { name = "flowcast-pipeline", extras = ["dataset"], marker = "sys_platform != 'win32'" },
+    { name = "flowcast-pipeline", extras = ["snow"] },
     { name = "pytest", specifier = ">=8" },
     { name = "responses", specifier = ">=0.25" },
 ]
